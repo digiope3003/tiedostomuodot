@@ -1,0 +1,1044 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Tiedostojen maailma</title>
+<meta name="claude:search" content="Suomenkielinen interaktiivinen oppimateriaali alakoululaisille. Osissa opitaan tiedostopäätteet (jpg, mp3, docx, mp4) ja tiedon määrän yksiköt tavusta teratavuun kokeilemalla, ja lopuksi tehdään kymmenen kysymyksen lopputesti pisteillä ja tähdillä. Sisältää yksikköportaat, puhelimen muistilaskurin ja zip-pakkauksen kokeilun. Vaalea ja tumma teema. Muistuttaa oppimispeliä tai verkkokurssia.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=Lexend:wght@400;600;700&display=swap">
+<style>
+/* Layout concept: a tidy file desk. One column with four parts (start, two lessons, final test). Paper-corner file cards, big touch targets, category colors carry through every part. */
+:root{
+  --bg:#EEF3FA; --surface:#FFFFFF; --fg:#12203A; --muted:#55627E; --line:#C7D3E6;
+  --accent:#2B59E0; --accent-fg:#FFFFFF;
+  --good:#11693F; --good-bg:#DDF4E8; --bad:#A8231B; --bad-bg:#FBE3E0;
+  --c-kuva:#C2410C; --c-teksti:#1A62A8; --c-aani:#7036BD; --c-video:#0D715A; --cat-fg:#FFFFFF;
+  --font-display:'Lexend',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'DM Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1626; --surface:#172238; --fg:#E8EEFA; --muted:#9AA9C4; --line:#2A3A58;
+    --accent:#7FA2FF; --accent-fg:#0E1626;
+    --good:#5FD39A; --good-bg:#123626; --bad:#FF8A80; --bad-bg:#3D1A1A;
+    --c-kuva:#FF9A62; --c-teksti:#6DB6F5; --c-aani:#B791F2; --c-video:#4FD1A8; --cat-fg:#0E1626;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1626; --surface:#172238; --fg:#E8EEFA; --muted:#9AA9C4; --line:#2A3A58;
+  --accent:#7FA2FF; --accent-fg:#0E1626;
+  --good:#5FD39A; --good-bg:#123626; --bad:#FF8A80; --bad-bg:#3D1A1A;
+  --c-kuva:#FF9A62; --c-teksti:#6DB6F5; --c-aani:#B791F2; --c-video:#4FD1A8; --cat-fg:#0E1626;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:var(--font-display); font-size:17px; line-height:1.5;
+  padding-block:20px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:640px;margin:0 auto;min-width:0}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(2rem,8vw,2.75rem);line-height:1.1;font-weight:700;text-wrap:balance}
+h2{text-wrap:balance}
+.sec{font-size:1.3rem;line-height:1.25}
+.lead{font-size:1.05rem}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.mono{font-family:var(--font-mono);font-weight:500}
+a{color:var(--accent)}
+button,input{font:inherit;color:inherit}
+.stack{display:flex;flex-direction:column;gap:20px}
+.route{display:flex;flex-direction:column;gap:28px}
+
+/* top navigation */
+.top{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.brand{font-weight:700;color:var(--fg);text-decoration:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--fg);text-decoration:none;font-size:.9rem;font-weight:600}
+.tabs a:hover{border-color:var(--accent)}
+.tabs a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-fg);border-color:transparent}
+.tabs a.done::after{content:" ✓"}
+
+/* buttons */
+.btn{
+  min-height:52px;padding:12px 16px;border-radius:12px;border:2px solid var(--line);
+  background:var(--surface);cursor:pointer;text-align:center;
+  transition:border-color .12s, transform .12s;
+}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--fg)}
+.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn:disabled{cursor:default}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:transparent;font-weight:600}
+.btn.primary:hover:not(:disabled){border-color:transparent;filter:brightness(1.08)}
+.btn.small{min-height:40px;padding:6px 12px;font-family:var(--font-mono);font-weight:500;font-size:.95rem}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:transparent}
+.btn.cat{background:var(--cat-bg);color:var(--cat-fg);border-color:transparent}
+.btn.cat:hover:not(:disabled){border-color:var(--fg)}
+.btn.cat[aria-pressed="true"]{box-shadow:0 0 0 3px var(--surface),0 0 0 6px var(--fg)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .btn{flex:1 1 140px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+
+/* cards, notes, form bits */
+.card{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card .opt:not(.cat){background:var(--bg)}
+.note{border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--surface)}
+.note ul{margin:8px 0 0;padding-left:1.2em}
+.note li{margin:4px 0}
+.tag{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.card .tag{margin-bottom:0}
+.input{width:100%;min-width:0;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font-family:var(--font-mono);font-weight:500;font-size:1.1rem}
+.input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.file{
+  position:relative;background:var(--surface);border:2px solid var(--line);
+  border-radius:14px 0 14px 14px;padding:26px 20px;overflow-wrap:anywhere;
+}
+.card .file{background:var(--bg)}
+.file::after{
+  content:"";position:absolute;top:-2px;right:-2px;width:28px;height:28px;
+  background:linear-gradient(225deg,var(--surface) 50%,var(--line) 50%);border-bottom-left-radius:8px;
+}
+.fname{font-family:var(--font-mono);font-weight:500;font-size:clamp(1.5rem,7vw,2.25rem);line-height:1.2}
+.fname b{font-weight:500;color:var(--accent)}
+.stage .file{margin-bottom:16px}
+.stage .file::after{background:linear-gradient(225deg,var(--bg) 50%,var(--line) 50%)}
+
+/* start page */
+.steplist{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.stepcard{display:flex;gap:14px;align-items:center;padding:16px;border:2px solid var(--line);border-radius:14px;background:var(--surface);color:var(--fg);text-decoration:none}
+.stepcard:hover{border-color:var(--accent)}
+.stepcard:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stepcard .num{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-weight:700;flex:none}
+.stepcard.done .num{background:var(--good);color:var(--surface)}
+.stepcard strong{display:block}
+.stepcard .desc{color:var(--muted);font-size:.95rem}
+
+/* lesson widgets */
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px 12px;padding:4px 6px}
+.fam .btn{font-weight:600}
+.extinfo{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:12px;background:var(--bg)}
+.stairs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end}
+.stairs .btn{padding:6px 2px;min-width:0;font-family:var(--font-mono);font-weight:500;font-size:1rem}
+.stepinfo{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:12px;background:var(--bg)}
+.stepinfo h3{font-size:1.1rem}
+.slider{display:flex;flex-direction:column;gap:6px}
+.slider label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.slider label span{font-weight:400;color:var(--muted);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:32px;margin:0}
+input[type=range]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.meter{display:flex;height:24px;border-radius:12px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%}
+.meter.over{outline:3px solid var(--bad);outline-offset:2px}
+.legend{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem}
+.legend li{display:flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:block}
+.out{font-weight:600}
+.out.over{color:var(--bad)}
+
+/* compression lesson */
+.how{padding-left:1.3em;display:flex;flex-direction:column;gap:8px}
+.how li{padding-left:4px}
+.extinfo.mono{line-height:1.6}
+
+/* quiz / game */
+.hud{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.hud .name{font-weight:700}
+.hud .nums{display:flex;gap:16px;font-variant-numeric:tabular-nums}
+.hud .nums span{color:var(--muted)}
+.prog{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:22px}
+.prog i{height:8px;border-radius:4px;background:var(--line)}
+.prog i.cur{background:var(--muted)}
+.prog i.ok{background:var(--good)}
+.prog i.miss{background:var(--bad)}
+.prompt{font-size:clamp(1.2rem,4.6vw,1.5rem);line-height:1.3;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px}
+.opt .lab{font-size:1.15rem;font-weight:600}
+.opt .lab.mono{font-family:var(--font-mono);font-weight:500}
+.opt .sub{font-size:.85rem;color:var(--muted)}
+.opt.cat .sub{color:inherit}
+.opt.good{border-color:var(--good);background:var(--good-bg);color:var(--good)}
+.opt.good .sub{color:var(--good)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.opt.bad .sub{color:var(--bad)}
+.card .opt.good{background:var(--good-bg)}
+.card .opt.bad{background:var(--bad-bg)}
+.opt.cat.good{background:var(--cat-bg);color:var(--cat-fg);box-shadow:0 0 0 4px var(--good)}
+.opt.cat.bad{background:var(--cat-bg);color:var(--cat-fg);opacity:.5;border:2px dashed var(--cat-fg)}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;border-radius:12px}
+.fb:empty{display:none}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb{padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.fb p{color:var(--fg);font-size:.95rem}
+.fb .next{margin-top:8px;align-self:stretch}
+.fb .btn:not(.primary){color:var(--fg)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;font-family:var(--font-mono);font-size:1.1rem;color:var(--muted)}
+.slot.filled{border-style:solid;border-color:var(--good);background:var(--good-bg);color:var(--good);font-weight:500}
+.ends{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);margin:6px 2px 16px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{display:flex;flex-direction:column;align-items:center;gap:0;padding:10px 4px;min-width:0}
+.chip b{font-family:var(--font-mono);font-weight:500;font-size:1.15rem}
+.chip small{font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+.chip:disabled{opacity:.35}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.stars{font-size:2.6rem;letter-spacing:.15em;line-height:1}
+.stars .on{color:var(--accent)}
+.stars .off{color:var(--line)}
+.stat{display:flex;gap:24px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.stat div{display:flex;flex-direction:column}
+.stat b{font-size:1.6rem;line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){
+  .btn{transition:none}
+  .shake{animation:none}
+}
+</style>
+
+<main class="wrap">
+
+<header class="top">
+  <a class="brand" href="#alku">Tiedostojen maailma</a>
+  <nav class="tabs" aria-label="Osat">
+    <a href="#alku" data-r="alku">Alku</a>
+    <a href="#tiedostot" data-r="tiedostot">1 Tiedostot</a>
+    <a href="#maara" data-r="maara">2 Tiedon määrä</a>
+    <a href="#pakkaus" data-r="pakkaus">3 Pakkaaminen</a>
+    <a href="#testi" data-r="testi">4 Lopputesti</a>
+  </nav>
+</header>
+
+<!-- ============ ALKU ============ -->
+<section id="r-alku" class="route">
+  <div class="stack" style="gap:10px">
+    <h1>Tiedostojen maailma</h1>
+    <p class="lead">Mitä tiedostot ovat ja kuinka paljon tietoa niihin mahtuu? Tutustu aiheeseen kokeilemalla. Lopuksi testaat, mitä opit.</p>
+  </div>
+  <ol class="steplist">
+    <li><a class="stepcard" href="#tiedostot" data-card="tiedostot"><span class="num">1</span><span><strong>Tiedostot</strong><span class="desc">Mikä on tiedoston pääte? Tutustu kuviin, teksteihin, ääniin ja videoihin.</span></span></a></li>
+    <li><a class="stepcard" href="#maara" data-card="maara"><span class="num">2</span><span><strong>Tiedon määrä</strong><span class="desc">Tavusta teratavuun. Kokeile, mitä puhelimeen mahtuu.</span></span></a></li>
+    <li><a class="stepcard" href="#pakkaus" data-card="pakkaus"><span class="num">3</span><span><strong>Pakkaaminen</strong><span class="desc">Miten tiedosto saadaan pienemmäksi? Kokeile zip-pakkausta.</span></span></a></li>
+    <li><a class="stepcard" href="#testi" data-card="testi"><span class="num">4</span><span><strong>Lopputesti</strong><span class="desc">Kymmenen kysymystä. Kerää pisteet ja tähdet.</span></span></a></li>
+  </ol>
+  <p class="muted small">Etenemisesi näkyy valikossa merkillä ✓.</p>
+</section>
+
+<!-- ============ OSA 1 ============ -->
+<section id="r-tiedostot" class="route" hidden>
+  <div class="stack" style="gap:10px">
+    <p class="tag" style="margin:0">Osa 1</p>
+    <h1>Tiedostot</h1>
+    <p class="lead">Kaikki, mitä tietokoneella on, on tiedostoja: kuvat, laulut, videot ja kouluaineet. Jokaisella tiedostolla on nimi. Nimen lopussa on pääte, joka kertoo, millainen tiedosto on.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">Nimi ja pääte</h2>
+    <p>Pääte on piste ja muutama kirjain nimen lopussa. Kirjoita tiedoston nimi tai valitse esimerkki.</p>
+    <div class="btns" id="fname-ex"></div>
+    <label class="tag" for="fname-in">Tiedoston nimi</label>
+    <input id="fname-in" class="input" type="text" value="lomakuva.jpg" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40">
+    <div id="fname-out" class="stack" style="gap:10px" aria-live="polite"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">Neljä tiedostoperhettä</h2>
+    <p>Valitse perhe ja napauta päätteitä.</p>
+    <div class="fam" id="fam" role="group" aria-label="Tiedostoperheet"></div>
+    <div id="fam-panel" class="stack" style="gap:12px"></div>
+  </div>
+
+  <div class="card">
+    <p class="tag">Pikatarkistus</p>
+    <div id="chk1" class="stage"></div>
+    <p class="muted small">Ei pisteitä. Harjoittele niin kauan kuin haluat.</p>
+  </div>
+
+  <div class="note">
+    <p class="tag" style="margin:0">Muista</p>
+    <ul>
+      <li>Pääte on nimen lopussa, esimerkiksi .jpg tai .mp3.</li>
+      <li>Samaa asiaa voi tallentaa monella tavalla: .jpg on pieni, .png on tarkka ja .gif liikkuu.</li>
+      <li>Valitse muoto sen mukaan, mitä haluat tehdä.</li>
+    </ul>
+  </div>
+
+  <a class="btn primary" href="#maara" data-read="tiedostot">Seuraava: Tiedon määrä</a>
+</section>
+
+<!-- ============ OSA 2 ============ -->
+<section id="r-maara" class="route" hidden>
+  <div class="stack" style="gap:10px">
+    <p class="tag" style="margin:0">Osa 2</p>
+    <h1>Tiedon määrä</h1>
+    <p class="lead">Tietokone laskee tiedon määrän bitteinä ja tavuina. Isoja määriä mitataan kilo-, mega-, giga- ja teratavuina.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">Yksikköportaat</h2>
+    <p>Napauta porrasta. Mitä ylemmäs nouset, sitä enemmän tietoa mahtuu.</p>
+    <div class="stairs" id="stairs" role="group" aria-label="Tiedon määrän yksiköt pienimmästä suurimpaan"></div>
+    <div class="stepinfo" id="stepinfo" aria-live="polite"></div>
+    <p class="muted small">Tavusta ylöspäin jokainen porras on 1024 kertaa edellistä isompi.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">Mahtuuko puhelimeen?</h2>
+    <p>Valitse puhelimen muisti ja lisää tiedostoja. Katso, milloin tila loppuu.</p>
+    <div class="row" id="cap" role="group" aria-label="Puhelimen muisti"></div>
+    <div class="slider"><label for="n-photo">Valokuvat <span id="v-photo"></span></label><input id="n-photo" type="range" min="0" max="20000" step="100" value="600"></div>
+    <div class="slider"><label for="n-song">Musiikkikappaleet <span id="v-song"></span></label><input id="n-song" type="range" min="0" max="5000" step="50" value="200"></div>
+    <div class="slider"><label for="n-movie">Elokuvat <span id="v-movie"></span></label><input id="n-movie" type="range" min="0" max="40" step="1" value="3"></div>
+    <div class="meter" id="meter" role="img" aria-label="Muistin täyttöaste">
+      <i id="m-photo" style="background:var(--c-kuva)"></i><i id="m-song" style="background:var(--c-aani)"></i><i id="m-movie" style="background:var(--c-video)"></i>
+    </div>
+    <ul class="legend">
+      <li><i style="background:var(--c-kuva)"></i>Valokuvat</li>
+      <li><i style="background:var(--c-aani)"></i>Musiikki</li>
+      <li><i style="background:var(--c-video)"></i>Elokuvat</li>
+    </ul>
+    <p class="out" id="cap-out" role="status"></p>
+    <p class="muted small">Arvio: yksi valokuva 3 MB, yksi musiikkikappale 4 MB, yksi elokuva 4 GB.</p>
+  </div>
+
+  <div class="card">
+    <p class="tag">Pikatarkistus</p>
+    <div id="chk2" class="stage"></div>
+    <p class="muted small">Ei pisteitä. Harjoittele niin kauan kuin haluat.</p>
+  </div>
+
+  <div class="note">
+    <p class="tag" style="margin:0">Muista</p>
+    <ul>
+      <li>8 bittiä on 1 tavu. Yksi tavu on noin yksi kirjain.</li>
+      <li>Järjestys: B, KB, MB, GB, TB.</li>
+      <li>Jokainen yksikkö on 1024 kertaa edellistä isompi.</li>
+      <li>Valokuva on megatavuja, elokuva gigatavuja.</li>
+    </ul>
+  </div>
+
+  <a class="btn primary" href="#pakkaus" data-read="maara">Seuraava: Pakkaaminen</a>
+</section>
+
+<!-- ============ OSA 3 ============ -->
+<section id="r-pakkaus" class="route" hidden>
+  <div class="stack" style="gap:10px">
+    <p class="tag" style="margin:0">Osa 3</p>
+    <h1>Pakkaaminen</h1>
+    <p class="lead">Pakkaaminen tarkoittaa, että tiedosto saadaan pienemmäksi. Silloin se vie vähemmän tilaa ja siirtyy nopeammin. Kun pakattua tiedostoa tarvitaan, se puretaan takaisin.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">Mahtuuko sähköpostiin?</h2>
+    <p>Sähköpostiin voi liittää vain tietyn kokoisia tiedostoja. Valitse raja ja lisää tiedostoja. Sitten kokeile pakkaamista.</p>
+    <div class="row" id="lim" role="group" aria-label="Liitteiden kokoraja"></div>
+    <div class="slider"><label for="zn-txt">Tekstitiedostot (.txt) <span id="zv-txt"></span></label><input id="zn-txt" type="range" min="0" max="50" step="1" value="15"></div>
+    <div class="slider"><label for="zn-wav">Äänitykset (.wav) <span id="zv-wav"></span></label><input id="zn-wav" type="range" min="0" max="10" step="1" value="1"></div>
+    <div class="slider"><label for="zn-jpg">Valokuvat (.jpg) <span id="zv-jpg"></span></label><input id="zn-jpg" type="range" min="0" max="30" step="1" value="3"></div>
+    <div class="slider"><label for="zn-mp4">Videot (.mp4) <span id="zv-mp4"></span></label><input id="zn-mp4" type="range" min="0" max="10" step="1" value="0"></div>
+    <button class="btn" type="button" id="zip-toggle" aria-pressed="false">Pakkaa zip-tiedostoon</button>
+    <div class="meter" id="zmeter" role="img" aria-label="Liitteiden koko">
+      <i id="z-txt" style="background:var(--c-teksti)"></i><i id="z-wav" style="background:var(--c-aani)"></i><i id="z-jpg" style="background:var(--c-kuva)"></i><i id="z-mp4" style="background:var(--c-video)"></i>
+    </div>
+    <ul class="legend">
+      <li><i style="background:var(--c-teksti)"></i>Teksti</li>
+      <li><i style="background:var(--c-aani)"></i>Ääni</li>
+      <li><i style="background:var(--c-kuva)"></i>Valokuvat</li>
+      <li><i style="background:var(--c-video)"></i>Video</li>
+    </ul>
+    <p class="out" id="zip-out" role="status"></p>
+    <p class="muted small">Tekstissä on paljon toistoa, joten se pienenee paljon. Valokuvat (.jpg) ja videot (.mp4) on pakattu jo valmiiksi, joten zip ei pienennä niitä juuri lainkaan. Arvio: .txt 1 MB, .wav 10 MB, .jpg 3 MB, .mp4 20 MB.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="sec">Näin pakkaat tiedostot</h2>
+    <ol class="how">
+      <li>Valitse tiedostot, jotka haluat pakata.</li>
+      <li>Napsauta niitä hiiren oikealla painikkeella.</li>
+      <li>Valitse pakkaus. Windowsissa se on Lähetä kohteeseen &gt; Pakattu kansio, Macissa Pakkaa.</li>
+      <li>Tietokone tekee uuden tiedoston, jonka pääte on <span class="mono">.zip</span>. Siihen mahtuu monta tiedostoa yhtenä pakettina.</li>
+      <li>Purkaminen: Windowsissa valitse zip-tiedostosta Pura kaikki, Macissa kaksoisnapsauta sitä.</li>
+    </ol>
+    <p class="muted small">Valikoiden nimet voivat vaihdella laitteen mukaan.</p>
+  </div>
+
+  <div class="card">
+    <p class="tag">Pikatarkistus</p>
+    <div id="chk3" class="stage"></div>
+    <p class="muted small">Ei pisteitä. Harjoittele niin kauan kuin haluat.</p>
+  </div>
+
+  <div class="note">
+    <p class="tag" style="margin:0">Muista</p>
+    <ul>
+      <li>Pakkaaminen pienentää tiedoston. Purkaminen palauttaa sen ennalleen.</li>
+      <li>Zip ei hävitä mitään: purettu tiedosto on täsmälleen sama kuin alkuperäinen.</li>
+      <li>Pakkaus toimii parhaiten, kun tiedostossa on paljon samaa toistuvaa.</li>
+      <li>Valokuvat, musiikki ja video on yleensä pakattu jo valmiiksi.</li>
+    </ul>
+  </div>
+
+  <a class="btn primary" href="#testi" data-read="pakkaus">Seuraava: Lopputesti</a>
+</section>
+
+<!-- ============ OSA 4 ============ -->
+<section id="r-testi" class="route" hidden>
+  <div id="tStart" class="stack">
+    <div class="stack" style="gap:10px">
+      <p class="tag" style="margin:0">Osa 4</p>
+      <h1>Lopputesti</h1>
+      <p class="lead">Kymmenen kysymystä tiedostoista, tiedon määrästä ja pakkaamisesta. Oikeasta vastauksesta saa 10 pistettä, ja peräkkäiset oikeat vastaukset tuovat lisäpisteitä. Jokaisen vastauksen jälkeen näet selityksen.</p>
+    </div>
+    <p class="note" id="nudge" hidden>Käy ensin läpi <a href="#tiedostot">osa 1</a>, <a href="#maara">osa 2</a> ja <a href="#pakkaus">osa 3</a>, niin testi sujuu paremmin.</p>
+    <button class="btn primary" type="button" data-mode="mix">Aloita lopputesti</button>
+    <div class="stack" style="gap:10px">
+      <h2 class="sec">Harjoittele ensin</h2>
+      <div class="row">
+        <button class="btn" type="button" data-mode="files">Vain tiedostot</button>
+        <button class="btn" type="button" data-mode="units">Vain tiedon määrä</button>
+        <button class="btn" type="button" data-mode="pack">Vain pakkaaminen</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tPlay" hidden>
+    <div class="hud">
+      <span class="name" id="modeName"></span>
+      <div class="nums"><div><span class="muted">Pisteet </span><b id="score">0</b></div><div><span class="muted">Putki </span><b id="streak">0</b></div></div>
+    </div>
+    <div class="prog" id="prog" aria-hidden="true"></div>
+    <div id="stage" class="stage"></div>
+  </div>
+
+  <div id="tEnd" class="stack" hidden>
+    <p class="tag" style="margin:0">Kierros valmis</p>
+    <div class="stars" id="stars" role="img"></div>
+    <h2 id="endMsg"></h2>
+    <div class="stat">
+      <div><b id="endRight"></b><span>oikein</span></div>
+      <div><b id="endScore"></b><span>pistettä</span></div>
+      <div><b id="endBest"></b><span>oma ennätys</span></div>
+    </div>
+    <div class="row">
+      <button class="btn primary" type="button" id="again">Pelaa uudestaan</button>
+      <button class="btn" type="button" id="menu">Vaihda tila</button>
+    </div>
+    <div class="row">
+      <a class="btn" href="#tiedostot">Kertaa osa 1</a>
+      <a class="btn" href="#maara">Kertaa osa 2</a>
+      <a class="btn" href="#pakkaus">Kertaa osa 3</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var N = 10;
+  var $ = function(s){ return document.querySelector(s); };
+  var rnd = function(n){ return Math.floor(Math.random()*n); };
+  var pick = function(a){ return a[rnd(a.length)]; };
+  var shuffle = function(a){
+    a = a.slice();
+    for (var k=a.length-1;k>0;k--){ var j=rnd(k+1); var t=a[k]; a[k]=a[j]; a[j]=t; }
+    return a;
+  };
+  var esc = function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+  var OKS = ['Oikein!','Hyvä!','Täsmälleen!','Mahtavaa!'];
+
+  /* ---------- data ---------- */
+  var CATS = [['kuva','Kuva'],['teksti','Teksti'],['aani','Ääni'],['video','Video']];
+  var CATNAME = {kuva:'Kuva', teksti:'Teksti', aani:'Ääni', video:'Video', pakkaus:'Pakkaus'};
+  var FILES = [
+    ['lomakuva.jpg','kuva'],['piirros.png','kuva'],['hauska.gif','kuva'],['logo.svg','kuva'],['selfie.jpeg','kuva'],
+    ['kouluaine.docx','teksti'],['muistilappu.txt','teksti'],['kirje.doc','teksti'],['ohjeet.pdf','teksti'],['tarina.rtf','teksti'],
+    ['lempibiisi.mp3','aani'],['laulu.wav','aani'],['soittoaani.aac','aani'],['aanikirja.ogg','aani'],
+    ['elokuva.mp4','video'],['juhlat.mov','video'],['leffa.avi','video'],['esitys.mkv','video']
+  ];
+  var EXT = {
+    jpg:'valokuva', jpeg:'valokuva', png:'kuva, jossa on tarkat värit', gif:'liikkuva kuva',
+    svg:'piirros, joka ei sumene suurennettaessa', docx:'Word-asiakirja', doc:'Word-asiakirja',
+    txt:'pelkkää tekstiä', pdf:'asiakirja, joka näyttää samalta joka laitteella', rtf:'muotoiltua tekstiä',
+    mp3:'musiikkia tai muuta ääntä', wav:'pakkaamaton äänitys', aac:'äänitiedosto', ogg:'äänitiedosto',
+    mp4:'video', mov:'video', avi:'video', mkv:'video'
+  };
+  var INFO = {
+    jpg:{cat:'kuva', t:'valokuva', u:'Lomakuvat ja kameran kuvat. Tiedosto on pieni, koska kuva on pakattu.'},
+    jpeg:{cat:'kuva', t:'valokuva', u:'Sama kuin .jpg. Pääte voi olla kumpi vain.'},
+    png:{cat:'kuva', t:'tarkka kuva', u:'Piirrokset ja kuvakaappaukset. Kuva pysyy terävänä.'},
+    gif:{cat:'kuva', t:'liikkuva kuva', u:'Hauskat lyhyet animaatiot.'},
+    svg:{cat:'kuva', t:'piirros, joka ei sumene', u:'Logot ja kuvakkeet. Sen voi suurentaa vaikka valtavaksi.'},
+    docx:{cat:'teksti', t:'Word-asiakirja', u:'Kouluaineet ja kirjeet. Tekstiä voi muotoilla.'},
+    doc:{cat:'teksti', t:'Word-asiakirja', u:'Vanhempi Word-muoto. Toimii samaan tapaan kuin .docx.'},
+    txt:{cat:'teksti', t:'pelkkää tekstiä', u:'Muistilaput. Ei värejä eikä kuvia.'},
+    pdf:{cat:'teksti', t:'asiakirja, joka ei muutu', u:'Näyttää samalta kaikilla laitteilla. Hyvä lukea ja tulostaa.'},
+    rtf:{cat:'teksti', t:'muotoiltua tekstiä', u:'Toimii monessa tekstiohjelmassa.'},
+    mp3:{cat:'aani', t:'musiikki', u:'Pieni äänitiedosto. Lempibiisit ovat yleensä .mp3.'},
+    wav:{cat:'aani', t:'pakkaamaton ääni', u:'Tarkka mutta iso äänitiedosto.'},
+    aac:{cat:'aani', t:'äänitiedosto', u:'Käytössä esimerkiksi puhelimissa.'},
+    ogg:{cat:'aani', t:'avoin äänimuoto', u:'Toimii monessa ohjelmassa.'},
+    mp4:{cat:'video', t:'video', u:'Yleisin videomuoto. Toimii melkein kaikilla laitteilla.'},
+    mov:{cat:'video', t:'video', u:'Applen laitteiden videomuoto.'},
+    avi:{cat:'video', t:'video', u:'Vanhempi videomuoto.'},
+    mkv:{cat:'video', t:'video', u:'Voi sisältää monta ääniraitaa ja tekstitystä.'},
+    zip:{cat:'pakkaus', t:'pakattu tiedosto', u:'Sisällä voi olla monta tiedostoa pakattuna yhdeksi paketiksi.'}
+  };
+  var ORDER = {kuva:['jpg','png','gif','svg'], teksti:['docx','txt','pdf','rtf'], aani:['mp3','wav','aac','ogg'], video:['mp4','mov','avi','mkv']};
+  var FAMTXT = {
+    kuva:'Kuvatiedostoissa on kuvia: valokuvia, piirroksia ja animaatioita.',
+    teksti:'Tekstitiedostoissa on kirjaimia ja sanoja: aineita, kirjeitä ja ohjeita.',
+    aani:'Äänitiedostoissa on musiikkia ja äänityksiä.',
+    video:'Videotiedostoissa on liikkuvaa kuvaa ja ääntä yhdessä.'
+  };
+  var extOf = function(n){ return n.split('.').pop(); };
+  var EXTS_BY_CAT = {};
+  FILES.forEach(function(f){
+    var e = extOf(f[0]);
+    (EXTS_BY_CAT[f[1]] = EXTS_BY_CAT[f[1]] || []);
+    if (EXTS_BY_CAT[f[1]].indexOf(e) < 0) EXTS_BY_CAT[f[1]].push(e);
+  });
+  var CAT_OF_EXT = {};
+  FILES.forEach(function(f){ CAT_OF_EXT[extOf(f[0])] = f[1]; });
+
+  var THINGS = [
+    {t:'lomakuvan', ok:['jpg','jpeg'], why:'.jpg on valokuvien yleisin muoto.'},
+    {t:'laulun äänityksen', ok:['wav','mp3'], why:'.mp3 ja .wav ovat äänitiedostoja.'},
+    {t:'kouluaineen', ok:['docx','doc'], why:'.docx on Word-asiakirja, jota voi muokata.'},
+    {t:'hauskan liikkuvan kuvan', ok:['gif'], why:'.gif voi olla animaatio.'},
+    {t:'videon pihaleikeistä', ok:['mp4','mov'], why:'.mp4 on yleinen videomuoto.'},
+    {t:'muistilapun', ok:['txt'], why:'.txt on pelkkää tekstiä ilman muotoiluja.'},
+    {t:'piirroksen, joka ei sumene suurennettaessa', ok:['svg'], why:'.svg on vektorigrafiikkaa, joka ei sumene.'}
+  ];
+
+  var U = [['tavu','B'],['kilotavu','KB'],['megatavu','MB'],['gigatavu','GB'],['teratavu','TB']];
+  var PAIRS = [];
+  for (var a=0;a<U.length;a++) for (var b=a+1;b<U.length;b++) PAIRS.push([a,b]);
+
+  var SZ = [
+    ['yksi kirjain tekstissä',0,'Yksi kirjain vie noin yhden tavun.'],
+    ['lyhyt tekstiviesti',1,'Tekstiviesti vie noin yhden kilotavun.'],
+    ['yksi valokuva',2,'Valokuva vie yleensä 2–5 megatavua.'],
+    ['yksi musiikkikappale',2,'Musiikkikappale vie noin 3–5 megatavua.'],
+    ['yksi elokuva',3,'Elokuva vie useita gigatavuja.'],
+    ['ulkoisen kovalevyn koko',4,'Kovalevyn koko ilmoitetaan usein teratavuina.']
+  ];
+
+  var FACTS = [
+    {k:'u', p:'Montako bittiä on yhdessä tavussa?', o:['4','8','10','16'], c:1, e:'Yksi tavu on 8 bittiä.'},
+    {k:'u', p:'Montako tavua on yhdessä kilotavussa?', o:['8','512','1024','2048'], c:2, e:'Yksi kilotavu on 1024 tavua.'},
+    {k:'u', p:'Montako megatavua on yhdessä gigatavussa?', o:['64','512','1024','4096'], c:2, e:'Yksi gigatavu on 1024 megatavua.'},
+    {k:'u', p:'Mikä on tiedon pienin yksikkö?', o:['tavu','bitti','kilotavu','gigatavu'], c:1, e:'Bitti on pienin: se on 0 tai 1.'},
+    {k:'f', p:'Mistä näet tiedoston muodon?', o:['nimen lopussa olevasta päätteestä','nimen alusta','kansion nimestä','tiedoston värestä'], c:0, e:'Piste ja kirjaimet nimen lopussa kertovat muodon, esimerkiksi .jpg.'},
+    {k:'p', p:'Mitä tarkoittaa tiedoston pakkaaminen?', o:['tiedosto saadaan pienemmäksi','tiedosto poistetaan','tiedosto saa uuden nimen','tiedosto muuttuu videoksi'], c:0, e:'Pakattu tiedosto vie vähemmän tilaa ja siirtyy nopeammin.'},
+    {k:'p', p:'Mikä pääte on pakatulla zip-tiedostolla?', o:['.zip','.mp3','.txt','.jpg'], c:0, e:'.zip-tiedostoon voi pakata monta tiedostoa yhdeksi paketiksi.'},
+    {k:'p', p:'Mitä tapahtuu, kun zip-tiedosto puretaan?', o:['tiedostot palaavat ennalleen','tiedostot katoavat','tiedostot pienenevät lisää','tiedostot muuttuvat kuviksi'], c:0, e:'Purkaminen palauttaa tiedostot täsmälleen sellaisiksi kuin ne olivat.'},
+    {k:'p', p:'Mikä näistä pienenee zipissä eniten?', o:['tekstitiedosto','valokuva (.jpg)','musiikki (.mp3)','video (.mp4)'], c:0, e:'Tekstissä on paljon toistoa. Kuvat, musiikki ja video on pakattu jo valmiiksi.'},
+    {k:'p', p:'Milloin pakkaus toimii parhaiten?', o:['kun tiedostossa on paljon samaa toistuvaa','kun jokainen kohta on erilainen','kun tiedosto on tyhjä','kun tiedosto on hyvin iso'], c:0, e:'Pakkaus etsii toistoa. Mitä enemmän samaa on, sitä enemmän tilaa säästyy.'}
+  ];
+
+  var LADDER = [
+    {a:'b', n:'bitti', rel:'Pienin pala tietoa: joko 0 tai 1.', like:'Kuin valo, joka on päällä tai pois.', ex:'Tietokone kirjoittaa kaiken nollina ja ykkösinä.'},
+    {a:'B', n:'tavu', rel:'8 bittiä.', like:'Yksi kirjain tekstissä.', ex:'Sana "kissa" vie noin 5 tavua.'},
+    {a:'KB', n:'kilotavu', rel:'1024 tavua.', like:'Yksi sivu kirjasta.', ex:'Lyhyt tekstiviesti tai sähköposti.'},
+    {a:'MB', n:'megatavu', rel:'1024 kilotavua.', like:'Paksu kirja.', ex:'Valokuva tai musiikkikappale.'},
+    {a:'GB', n:'gigatavu', rel:'1024 megatavua.', like:'Kirjahylly täynnä kirjoja.', ex:'Elokuva tai iso peli.'},
+    {a:'TB', n:'teratavu', rel:'1024 gigatavua.', like:'Kokonainen kirjasto.', ex:'Iso ulkoinen kovalevy.'}
+  ];
+
+  /* ---------- question generators ---------- */
+  function pickNew(arr, used, tag){
+    var pool = [];
+    for (var k=0;k<arr.length;k++) if (!used[tag+k]) pool.push(k);
+    if (!pool.length) pool = arr.map(function(_,k){return k;});
+    var idx = pick(pool); used[tag+idx] = 1; return arr[idx];
+  }
+  function mcq(o){ o.type='mcq'; return o; }
+
+  function mkSort(used){
+    var f = pickNew(FILES, used, 's');
+    var e = extOf(f[0]);
+    return mcq({
+      tag:'Lajittelu', prompt:'Minkä tiedoston tämä on?', file:f[0],
+      options: CATS.map(function(c){ return {label:c[1], cls:'cat', cat:c[0]}; }),
+      c: CATS.map(function(c){return c[0];}).indexOf(f[1]),
+      explain:'Pääte .'+e+' kertoo, että tiedosto on '+EXT[e]+'.'
+    });
+  }
+  function mkExt(used){
+    var t = pickNew(THINGS, used, 'e');
+    var ok = pick(t.ok);
+    var cat = CAT_OF_EXT[ok];
+    var opts = [ok];
+    CATS.forEach(function(c){ if (c[0] !== cat) opts.push(pick(EXTS_BY_CAT[c[0]])); });
+    opts = shuffle(opts);
+    return mcq({
+      tag:'Tiedostopääte', prompt:'Haluat tallentaa '+t.t+'. Mikä pääte sopii?',
+      options: opts.map(function(x){ return {label:'.'+x, mono:true}; }),
+      c: opts.indexOf(ok), explain:t.why, two:true
+    });
+  }
+  function mkBigger(used){
+    var p = pickNew(PAIRS, used, 'b');
+    var pair = shuffle(p);
+    var big = Math.max(p[0],p[1]);
+    return mcq({
+      tag:'Tiedon määrä', prompt:'Kumpi on suurempi?',
+      options: pair.map(function(i){ return {label:U[i][1], sub:U[i][0], mono:true}; }),
+      c: pair.indexOf(big), two:true,
+      explain: U[big][0].charAt(0).toUpperCase()+U[big][0].slice(1)+' on suurempi. Jokainen yksikkö on 1024 kertaa edellistä isompi.'
+    });
+  }
+  function mkSize(used){
+    var s = pickNew(SZ, used, 'z');
+    var ids = [0,1,2,3,4].filter(function(i){return i!==s[1];});
+    ids = shuffle(ids).slice(0,3); ids.push(s[1]); ids.sort(function(x,y){return x-y;});
+    return mcq({
+      tag:'Tiedon määrä', prompt:'Mikä yksikkö sopii: '+s[0]+'?',
+      options: ids.map(function(i){ return {label:U[i][1], sub:U[i][0], mono:true}; }),
+      c: ids.indexOf(s[1]), explain:s[2]
+    });
+  }
+  function mkFact(kind){
+    return function(used){
+      var pool = FACTS.filter(function(f){return f.k===kind;});
+      var f = pickNew(pool, used, 'f'+kind);
+      var order = shuffle([0,1,2,3]);
+      return mcq({
+        tag: kind==='u' ? 'Tiedon määrä' : kind==='p' ? 'Pakkaaminen' : 'Tiedostot', prompt:f.p,
+        options: order.map(function(i){ return {label:f.o[i]}; }),
+        c: order.indexOf(f.c), explain:f.e, two:true
+      });
+    };
+  }
+  function mkCalc(){
+    var n = 2+rnd(3), m = 1+rnd(3), song = 3+rnd(4), doc = 1+rnd(2);
+    var total = n*m + song + doc;
+    var cand = [total+1, total-1, total+2, total-2, total+3].filter(function(x){return x>0;});
+    var opts = shuffle([total].concat(shuffle(cand).slice(0,3)));
+    return mcq({
+      tag:'Laskutehtävä',
+      prompt:'Maijalla on '+n+' valokuvaa ('+m+' MB jokainen), yksi musiikkikappale ('+song+' MB) ja yksi kouluaine ('+doc+' MB). Montako megatavua tiedostot vievät yhteensä?',
+      options: opts.map(function(x){ return {label:x+' MB', mono:true}; }),
+      c: opts.indexOf(total), two:true,
+      explain: n+' × '+m+' = '+(n*m)+'. Sitten '+(n*m)+' + '+song+' + '+doc+' = '+total+' MB.'
+    });
+  }
+  function mkSave(){
+    var orig = 10*(2+rnd(9));
+    var pct = pick([50,75]);
+    var packed = orig*(100-pct)/100;
+    var saved = orig - packed;
+    var cand = [saved+5, saved-5, packed, saved+10].filter(function(x){ return x>0 && x!==saved; });
+    var opts = shuffle([saved].concat(shuffle(cand).slice(0,3)));
+    return mcq({
+      tag:'Pakkaaminen',
+      prompt:'Tiedosto on '+orig+' MB. Zip pienentää sen '+packed+' MB:hen. Montako megatavua säästyi?',
+      options: opts.map(function(x){ return {label:x+' MB', mono:true}; }),
+      c: opts.indexOf(saved), two:true,
+      explain: orig+' − '+packed+' = '+saved+' MB.'
+    });
+  }
+  function mkOrder(){
+    var ranks = shuffle([0,1,2,3,4]).slice(0,4).sort(function(x,y){return x-y;});
+    return {type:'order', ranks:ranks};
+  }
+
+  var S = mkSort, E = mkExt, B = mkBigger, Z = mkSize, FU = mkFact('u'), FF = mkFact('f'), FP = mkFact('p'), SV = mkSave, C = mkCalc, O = mkOrder;
+  var MODES = {
+    files: {name:'Tiedostot', gens:[S,S,S,S,S,S,E,E,E,FF]},
+    units: {name:'Tiedon määrä', gens:[B,B,Z,Z,Z,FU,FU,O,O,C]},
+    mix:   {name:'Lopputesti', gens:[S,S,E,B,Z,FU,O,C,FP,SV]},
+    pack:  {name:'Pakkaaminen', gens:[FP,FP,FP,FP,FP,SV,SV,SV,SV,SV]}
+  };
+  function build(mode){
+    var used = {};
+    return shuffle(MODES[mode].gens).map(function(g){ return g(used); });
+  }
+
+  /* ---------- question rendering (shared by lessons and test) ---------- */
+  function fileCard(name){
+    var p = name.lastIndexOf('.');
+    return '<div class="file" role="img" aria-label="Tiedosto '+esc(name)+'"><span class="fname">'+esc(name.slice(0,p))+'<b>'+esc(name.slice(p))+'</b></span></div>';
+  }
+  function ask(q, root, done){
+    if (q.type === 'order') renderOrder(q, root, done); else renderMcq(q, root, done);
+  }
+  function renderMcq(q, root, done){
+    var h = '<p class="tag">'+q.tag+'</p><h2 class="prompt">'+q.prompt+'</h2>';
+    if (q.file) h += fileCard(q.file);
+    h += '<div class="opts'+(q.two?' two':'')+'" role="group" aria-label="Vastausvaihtoehdot">';
+    q.options.forEach(function(o,k){
+      h += '<button type="button" class="btn opt'+(o.cls?' '+o.cls:'')+'" data-i="'+k+'"'+(o.cat?' style="--cat-bg:var(--c-'+o.cat+')"':'')+'>'
+        + '<span class="lab'+(o.mono?' mono':'')+'">'+o.label+'</span>'
+        + (o.sub?'<span class="sub">'+o.sub+'</span>':'') + '</button>';
+    });
+    h += '</div><div class="fb" aria-live="polite"></div>';
+    root.innerHTML = h;
+    var locked = false;
+    var btns = root.querySelectorAll('.opt');
+    Array.prototype.forEach.call(btns, function(btn){
+      btn.addEventListener('click', function(){
+        if (locked) return;
+        locked = true;
+        var k = +btn.getAttribute('data-i');
+        var ok = k === q.c;
+        Array.prototype.forEach.call(btns, function(x,idx){
+          x.disabled = true;
+          if (idx === q.c) x.classList.add('good');
+          else if (idx === k) x.classList.add('bad');
+          else x.classList.add('dim');
+        });
+        var corr = q.options[q.c];
+        done(ok, (ok ? '' : 'Oikea vastaus: '+corr.label+(corr.sub?' ('+corr.sub+')':'')+'. ') + q.explain);
+      });
+    });
+  }
+  function renderOrder(q, root, done){
+    var h = '<p class="tag">Tiedon määrä</p><h2 class="prompt">Järjestä pienimmästä suurimpaan. Napauta yksiköt oikeassa järjestyksessä.</h2>';
+    h += '<div class="slots" aria-label="Järjestys">';
+    for (var k=0;k<4;k++) h += '<div class="slot">'+(k+1)+'</div>';
+    h += '</div><div class="ends"><span>pienin</span><span>suurin</span></div><div class="chips">';
+    shuffle(q.ranks).forEach(function(u){
+      h += '<button type="button" class="btn chip opt" data-u="'+u+'"><b>'+U[u][1]+'</b><small>'+U[u][0]+'</small></button>';
+    });
+    h += '</div><div class="fb" aria-live="polite"></div>';
+    root.innerHTML = h;
+    var placed = 0, mistakes = 0, locked = false;
+    var slots = root.querySelectorAll('.slot');
+    Array.prototype.forEach.call(root.querySelectorAll('.chip'), function(chip){
+      chip.addEventListener('click', function(){
+        if (locked) return;
+        var u = +chip.getAttribute('data-u');
+        if (q.ranks.indexOf(u) === placed){
+          var s = slots[placed];
+          s.textContent = U[u][1]; s.classList.add('filled');
+          chip.disabled = true; placed++;
+          if (placed === 4){
+            locked = true;
+            var order = q.ranks.map(function(r){return U[r][1];}).join(' → ');
+            done(mistakes === 0, (mistakes===0 ? '' : 'Pieniä erehdyksiä: '+mistakes+'. ') + 'Oikea järjestys: '+order+'.');
+          }
+        } else {
+          mistakes++;
+          chip.classList.remove('shake'); void chip.offsetWidth; chip.classList.add('shake');
+        }
+      });
+    });
+  }
+
+  /* ---------- quick checks inside the lessons ---------- */
+  function setupCheck(id, gens){
+    var root = $('#'+id), used = {};
+    function nextQ(){
+      var q = pick(gens)(used);
+      ask(q, root, function(ok, detail){
+        var fb = root.querySelector('.fb');
+        fb.className = 'fb '+(ok?'good':'bad');
+        fb.innerHTML = '<strong>'+(ok?pick(OKS):'Ei aivan.')+'</strong><p>'+detail+'</p><button class="btn next" type="button">Uusi kysymys</button>';
+        var nx = fb.querySelector('.next');
+        nx.addEventListener('click', nextQ);
+        nx.focus({preventScroll:true});
+      });
+    }
+    nextQ();
+  }
+  setupCheck('chk1', [S,E,FF]);
+  setupCheck('chk2', [B,Z,FU,O,C]);
+  setupCheck('chk3', [FP,FP,SV]);
+
+  /* ---------- lesson 1: filename tool ---------- */
+  var exBtns = '';
+  ['lempibiisi.mp3','kouluaine.docx','juhlat.mp4','muistilappu.txt','logo.svg','kuvat.zip'].forEach(function(n){
+    exBtns += '<button type="button" class="btn small" data-ex="'+n+'">'+n+'</button>';
+  });
+  $('#fname-ex').innerHTML = exBtns;
+  function renderName(){
+    var v = $('#fname-in').value.trim(), out = $('#fname-out');
+    if (!v){
+      out.innerHTML = '<p class="muted">Kirjoita nimi, jossa on piste ja pääte, esimerkiksi kuva.png.</p>';
+      return;
+    }
+    var p = v.lastIndexOf('.');
+    if (p <= 0 || p === v.length-1){
+      out.innerHTML = '<div class="file"><span class="fname">'+esc(v)+'</span></div><p>Tässä nimessä ei ole päätettä. Pääte on piste ja kirjaimet nimen lopussa, esimerkiksi <b class="mono">.jpg</b>.</p>';
+      return;
+    }
+    var base = v.slice(0,p), ext = v.slice(p+1).toLowerCase(), info = INFO[ext];
+    var h = '<div class="file"><span class="fname">'+esc(base)+'<b>.'+esc(ext)+'</b></span></div>';
+    h += '<p>Nimi: <b>'+esc(base)+'</b><br>Pääte: <b class="mono">.'+esc(ext)+'</b></p>';
+    if (info) h += '<p>Tiedostoperhe: <b>'+CATNAME[info.cat]+'</b><br><span class="mono">.'+esc(ext)+'</span> = '+info.t+'. '+info.u+'</p>';
+    else h += '<p>En tunne päätettä <b class="mono">.'+esc(ext)+'</b>. Kokeile esimerkiksi .jpg, .mp3, .mp4 tai .docx.</p>';
+    out.innerHTML = h;
+  }
+  $('#fname-in').addEventListener('input', renderName);
+  $('#fname-ex').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-ex]'); if (!b) return;
+    $('#fname-in').value = b.getAttribute('data-ex'); renderName();
+  });
+  renderName();
+
+  /* ---------- lesson 1: families ---------- */
+  var famSel = 'kuva', extSel = 'jpg';
+  var famHtml = '';
+  CATS.forEach(function(c){
+    famHtml += '<button type="button" class="btn cat" data-c="'+c[0]+'" aria-pressed="'+(c[0]===famSel)+'" style="--cat-bg:var(--c-'+c[0]+')">'+c[1]+'</button>';
+  });
+  $('#fam').innerHTML = famHtml;
+  function renderExtInfo(){
+    var info = INFO[extSel];
+    $('#ext-info').innerHTML = '<p><b class="mono">.'+extSel+'</b> = '+info.t+'</p><p class="muted">'+info.u+'</p>';
+    Array.prototype.forEach.call(document.querySelectorAll('#fam-panel .btn.small'), function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-e') === extSel));
+    });
+  }
+  function renderFamPanel(){
+    var h = '<p>'+FAMTXT[famSel]+'</p><div class="btns">';
+    ORDER[famSel].forEach(function(e){ h += '<button type="button" class="btn small" data-e="'+e+'" aria-pressed="false">.'+e+'</button>'; });
+    h += '</div><div class="extinfo" id="ext-info" aria-live="polite"></div>';
+    $('#fam-panel').innerHTML = h;
+    renderExtInfo();
+  }
+  $('#fam').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-c]'); if (!b) return;
+    famSel = b.getAttribute('data-c'); extSel = ORDER[famSel][0];
+    Array.prototype.forEach.call($('#fam').children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    renderFamPanel();
+  });
+  $('#fam-panel').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-e]'); if (!b) return;
+    extSel = b.getAttribute('data-e'); renderExtInfo();
+  });
+  renderFamPanel();
+
+  /* ---------- lesson 2: stairs ---------- */
+  var stSel = 3;
+  var stHtml = '';
+  LADDER.forEach(function(s,k){
+    stHtml += '<button type="button" class="btn" data-k="'+k+'" aria-pressed="'+(k===stSel)+'" aria-label="'+s.n+' ('+s.a+')" style="min-height:'+(48+k*16)+'px">'+s.a+'</button>';
+  });
+  $('#stairs').innerHTML = stHtml;
+  function renderStep(){
+    var s = LADDER[stSel];
+    $('#stepinfo').innerHTML = '<h3><span class="mono">'+s.a+'</span> · '+s.n+'</h3><p><b>'+s.rel+'</b></p><p>Kuin: '+s.like+'</p><p class="muted">'+s.ex+'</p>';
+    Array.prototype.forEach.call($('#stairs').children, function(x,k){ x.setAttribute('aria-pressed', String(k===stSel)); });
+  }
+  $('#stairs').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-k]'); if (!b) return;
+    stSel = +b.getAttribute('data-k'); renderStep();
+  });
+  renderStep();
+
+  /* ---------- lesson 2: phone storage ---------- */
+  var capMB = 65536;
+  var CAPS = [[16,'16 GB'],[64,'64 GB'],[128,'128 GB'],[256,'256 GB']];
+  var capHtml = '';
+  CAPS.forEach(function(c){ capHtml += '<button type="button" class="btn" data-g="'+c[0]+'" aria-pressed="'+(c[0]===64)+'">'+c[1]+'</button>'; });
+  $('#cap').innerHTML = capHtml;
+  function round1(x){ return (Math.round(x*10)/10).toString().replace('.',','); }
+  function fmt(mb){
+    if (mb < 1) return Math.round(mb*1024)+' KB';
+    if (mb < 1024) return round1(mb)+' MB';
+    var g = mb/1024;
+    if (g < 1024) return round1(g)+' GB';
+    return round1(g/1024)+' TB';
+  }
+  function calc(){
+    var np = +$('#n-photo').value, ns = +$('#n-song').value, nm = +$('#n-movie').value;
+    var parts = [np*3, ns*4, nm*4096];
+    var used = parts[0]+parts[1]+parts[2];
+    var denom = Math.max(used, capMB, 1);
+    ['photo','song','movie'].forEach(function(k,idx){ $('#m-'+k).style.width = (parts[idx]/denom*100)+'%'; });
+    $('#v-photo').textContent = np+' kpl · '+fmt(parts[0]);
+    $('#v-song').textContent = ns+' kpl · '+fmt(parts[1]);
+    $('#v-movie').textContent = nm+' kpl · '+fmt(parts[2]);
+    var over = used > capMB;
+    $('#meter').classList.toggle('over', over);
+    var out = $('#cap-out');
+    out.classList.toggle('over', over);
+    out.textContent = over
+      ? 'Ei mahdu! Tilaa puuttuu '+fmt(used-capMB)+'. Käytössä olisi '+fmt(used)+', ja muistia on '+fmt(capMB)+'.'
+      : 'Käytössä '+fmt(used)+' / '+fmt(capMB)+'. Tilaa jäljellä '+fmt(capMB-used)+'.';
+    $('#meter').setAttribute('aria-label', 'Muistista käytössä '+Math.min(100,Math.round(used/capMB*100))+' prosenttia');
+  }
+  ['n-photo','n-song','n-movie'].forEach(function(id){ $('#'+id).addEventListener('input', calc); });
+  $('#cap').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-g]'); if (!b) return;
+    capMB = +b.getAttribute('data-g') * 1024;
+    Array.prototype.forEach.call($('#cap').children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    calc();
+  });
+  calc();
+
+  /* lesson 3: email attachment */
+  var ZR = {txt:[1,0.25], wav:[10,0.6], jpg:[3,0.98], mp4:[20,1]};
+  var limMB = 25, zipOn = false;
+  var limHtml = '';
+  [10,25,100].forEach(function(m){ limHtml += '<button type="button" class="btn" data-l="'+m+'" aria-pressed="'+(m===limMB)+'">'+m+' MB</button>'; });
+  $('#lim').innerHTML = limHtml;
+  function zcalc(){
+    var raw = 0, packed = 0, parts = {};
+    Object.keys(ZR).forEach(function(k){
+      var n = +$('#zn-'+k).value, r = n*ZR[k][0], p = r*ZR[k][1];
+      raw += r; packed += p; parts[k] = zipOn ? p : r;
+      $('#zv-'+k).textContent = n+' kpl · '+fmt(r);
+    });
+    var cur = zipOn ? packed : raw;
+    var denom = Math.max(cur, limMB, 1);
+    Object.keys(ZR).forEach(function(k){ $('#z-'+k).style.width = (parts[k]/denom*100)+'%'; });
+    var over = cur > limMB;
+    $('#zmeter').classList.toggle('over', over);
+    var out = $('#zip-out');
+    out.classList.toggle('over', over);
+    var txt;
+    if (raw === 0) txt = 'Lisää tiedostoja liukusäätimillä.';
+    else if (!zipOn) txt = over
+      ? 'Liian iso! Liitteet ovat yhteensä '+fmt(raw)+', ja raja on '+fmt(limMB)+'. Kokeile zip-pakkausta.'
+      : 'Mahtuu. Liitteet ovat yhteensä '+fmt(raw)+', ja raja on '+fmt(limMB)+'.';
+    else txt = 'Pakattuna '+fmt(packed)+' (ennen '+fmt(raw)+'). Säästö '+fmt(raw-packed)+'. '
+      + (over ? 'Ei vieläkään mahdu, raja on '+fmt(limMB)+'.' : 'Mahtuu!');
+    out.textContent = txt;
+    $('#zmeter').setAttribute('aria-label', 'Liitteiden koko '+fmt(cur)+', raja '+fmt(limMB));
+  }
+  ['txt','wav','jpg','mp4'].forEach(function(k){ $('#zn-'+k).addEventListener('input', zcalc); });
+  $('#lim').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-l]'); if (!b) return;
+    limMB = +b.getAttribute('data-l');
+    Array.prototype.forEach.call($('#lim').children, function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+    zcalc();
+  });
+  $('#zip-toggle').addEventListener('click', function(){
+    zipOn = !zipOn;
+    this.setAttribute('aria-pressed', String(zipOn));
+    this.textContent = zipOn ? 'Pakattu zip-tiedostoksi' : 'Pakkaa zip-tiedostoon';
+    zcalc();
+  });
+  zcalc();
+
+  /* ---------- final test ---------- */
+  var mode, qs, i, score, right, streak, results, answered;
+  var stage = $('#stage');
+  function tgo(id){
+    ['tStart','tPlay','tEnd'].forEach(function(s){ $('#'+s).hidden = (s !== id); });
+    window.scrollTo(0,0);
+  }
+  function hud(){
+    $('#score').textContent = score;
+    $('#streak').textContent = streak;
+    var h = '';
+    for (var k=0;k<N;k++){
+      var c = results[k] === true ? 'ok' : results[k] === false ? 'miss' : (k===i ? 'cur' : '');
+      h += '<i class="'+c+'"></i>';
+    }
+    $('#prog').innerHTML = h;
+  }
+  function startTest(m){
+    mode = m; qs = build(m); i = 0; score = 0; right = 0; streak = 0; results = [];
+    $('#modeName').textContent = MODES[m].name;
+    tgo('tPlay'); show();
+  }
+  function show(){
+    answered = false;
+    hud();
+    ask(qs[i], stage, resolve);
+  }
+  function next(){
+    i++;
+    if (i >= N) finish(); else show();
+  }
+  function resolve(ok, detail){
+    if (answered) return;
+    answered = true;
+    if (ok){ streak++; right++; score += 10 + 2*(Math.min(streak,5)-1); } else { streak = 0; }
+    results[i] = ok;
+    hud();
+    var fb = stage.querySelector('.fb');
+    fb.className = 'fb ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = '<strong>'+(ok?pick(OKS):'Ei aivan.')+'</strong><p>'+detail+'</p><button class="btn primary next" type="button">'+(i===N-1?'Katso tulos':'Seuraava')+'</button>';
+    var nx = fb.querySelector('.next');
+    nx.addEventListener('click', next);
+    nx.focus({preventScroll:true});
+    fb.scrollIntoView({block:'nearest'});
+  }
+  function finish(){
+    var key = 'tiedostopeli-best-'+mode, best = 0;
+    try { best = +localStorage.getItem(key) || 0; } catch(e){}
+    if (score > best){
+      best = score;
+      try { localStorage.setItem(key, String(best)); } catch(e){}
+    }
+    var n = right >= 9 ? 3 : right >= 6 ? 2 : right >= 3 ? 1 : 0;
+    var st = '';
+    for (var k=0;k<3;k++) st += '<span class="'+(k<n?'on':'off')+'">★</span>';
+    var starsEl = $('#stars');
+    starsEl.innerHTML = st;
+    starsEl.setAttribute('aria-label', n+' tähteä kolmesta');
+    $('#endMsg').textContent = right >= 9 ? 'Huipputulos! Olet tiedostojen mestari.'
+      : right >= 6 ? 'Hienoa! Muutama asia vielä harjoiteltavaksi.'
+      : right >= 3 ? 'Hyvä alku! Kertaa osat ja kokeile uudestaan.'
+      : 'Harjoitus tekee mestarin. Kertaa osat ja pelaa uudestaan!';
+    $('#endRight').textContent = right+' / '+N;
+    $('#endScore').textContent = score;
+    $('#endBest').textContent = best;
+    if (mode === 'mix') markDone('testi');
+    tgo('tEnd');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tStart [data-mode]'), function(b){
+    b.addEventListener('click', function(){ startTest(b.getAttribute('data-mode')); });
+  });
+  $('#again').addEventListener('click', function(){ startTest(mode); });
+  $('#menu').addEventListener('click', function(){ tgo('tStart'); });
+  document.addEventListener('keydown', function(e){
+    if ($('#r-testi').hidden || $('#tPlay').hidden || answered || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA)$/.test((e.target||{}).tagName||'')) return;
+    var n = parseInt(e.key,10);
+    if (n >= 1 && n <= 4){
+      var b = stage.querySelectorAll('.opt')[n-1];
+      if (b) b.click();
+    }
+  });
+
+  /* ---------- navigation and progress ---------- */
+  var ROUTES = ['alku','tiedostot','maara','pakkaus','testi'];
+  var doneSet = {};
+  try { doneSet = JSON.parse(localStorage.getItem('tiedostojen-maailma-luettu') || '{}') || {}; } catch(e){ doneSet = {}; }
+  function markDone(k){
+    doneSet[k] = 1;
+    try { localStorage.setItem('tiedostojen-maailma-luettu', JSON.stringify(doneSet)); } catch(e){}
+    refreshDone();
+  }
+  function refreshDone(){
+    Array.prototype.forEach.call(document.querySelectorAll('.tabs a'), function(a){
+      a.classList.toggle('done', !!doneSet[a.getAttribute('data-r')]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.stepcard'), function(a){
+      a.classList.toggle('done', !!doneSet[a.getAttribute('data-card')]);
+    });
+    $('#nudge').hidden = !!(doneSet.tiedostot && doneSet.maara && doneSet.pakkaus);
+  }
+  function route(){
+    var h = (location.hash || '').replace('#','');
+    if (ROUTES.indexOf(h) < 0) h = 'alku';
+    ROUTES.forEach(function(r){ $('#r-'+r).hidden = (r !== h); });
+    Array.prototype.forEach.call(document.querySelectorAll('.tabs a'), function(a){
+      if (a.getAttribute('data-r') === h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    refreshDone();
+    window.scrollTo(0,0);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-read]'), function(a){
+    a.addEventListener('click', function(){ markDone(a.getAttribute('data-read')); });
+  });
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+
+</body></html>
